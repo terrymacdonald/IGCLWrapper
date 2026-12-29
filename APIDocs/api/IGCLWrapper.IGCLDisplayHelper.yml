@@ -5,7 +5,6 @@ items:
   id: IGCLDisplayHelper
   parent: IGCLWrapper
   children:
-  - IGCLWrapper.IGCLDisplayHelper.AUXAccess(IGCLWrapper.AuxAccessArgsDto)
   - IGCLWrapper.IGCLDisplayHelper.AreAdapterDisplayEncoderPropertiesEqual(IGCLWrapper.ctl_adapter_display_encoder_properties_t,IGCLWrapper.ctl_adapter_display_encoder_properties_t)
   - IGCLWrapper.IGCLDisplayHelper.AreAuxAccessArgsEqual(IGCLWrapper.ctl_aux_access_args_t,IGCLWrapper.ctl_aux_access_args_t)
   - IGCLWrapper.IGCLDisplayHelper.AreCustomModeArgsEqual(IGCLWrapper.ctl_get_set_custom_mode_args_t,IGCLWrapper.ctl_get_set_custom_mode_args_t)
@@ -38,6 +37,7 @@ items:
   - IGCLWrapper.IGCLDisplayHelper.AreSoftwarePsrSettingsEqual(IGCLWrapper.ctl_sw_psr_settings_t,IGCLWrapper.ctl_sw_psr_settings_t)
   - IGCLWrapper.IGCLDisplayHelper.AreVblankTimestampArgsEqual(IGCLWrapper.ctl_vblank_ts_args_t,IGCLWrapper.ctl_vblank_ts_args_t)
   - IGCLWrapper.IGCLDisplayHelper.AreWireFormatConfigEqual(IGCLWrapper.ctl_get_set_wire_format_config_t,IGCLWrapper.ctl_get_set_wire_format_config_t)
+  - IGCLWrapper.IGCLDisplayHelper.AUXAccess(IGCLWrapper.AuxAccessArgsDto)
   - IGCLWrapper.IGCLDisplayHelper.CheckDriverVersion(System.UInt32)
   - IGCLWrapper.IGCLDisplayHelper.CreateArcSyncProfileParams
   - IGCLWrapper.IGCLDisplayHelper.CreateCustomModeArgs
@@ -102,8 +102,8 @@ items:
   - IGCLWrapper.IGCLDisplayHelper.SetBrightnessSetting(IGCLWrapper.BrightnessSetDto)
   - IGCLWrapper.IGCLDisplayHelper.SetCurrentScaling(IGCLWrapper.ScalingSettingsDto)
   - IGCLWrapper.IGCLDisplayHelper.SetCurrentSharpness(IGCLWrapper.SharpnessSettingsDto)
-  - IGCLWrapper.IGCLDisplayHelper.SetCustomModes(IGCLWrapper.CustomModeArgsDto,System.Collections.Generic.IReadOnlyList{IGCLWrapper.CustomSourceModeDto})
   - IGCLWrapper.IGCLDisplayHelper.SetCustomModes(IGCLWrapper.ctl_get_set_custom_mode_args_t,IGCLWrapper.ctl_custom_src_mode_t[])
+  - IGCLWrapper.IGCLDisplayHelper.SetCustomModes(IGCLWrapper.CustomModeArgsDto,System.Collections.Generic.IReadOnlyList{IGCLWrapper.CustomSourceModeDto})
   - IGCLWrapper.IGCLDisplayHelper.SetDisplaySettings(IGCLWrapper.DisplaySettingsDto)
   - IGCLWrapper.IGCLDisplayHelper.SetDynamicContrastEnhancement(IGCLWrapper.DceArgsDto,System.UInt32[])
   - IGCLWrapper.IGCLDisplayHelper.SetIntelArcSyncProfile(IGCLWrapper.IntelArcSyncProfileParamsDto)
@@ -3926,7 +3926,6 @@ items:
 references:
 - uid: IGCLWrapper
   commentId: N:IGCLWrapper
-  href: IGCLWrapper.html
   name: IGCLWrapper
   nameWithType: IGCLWrapper
   fullName: IGCLWrapper

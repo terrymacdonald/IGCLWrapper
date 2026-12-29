@@ -88,7 +88,6 @@ try {
     Write-Host "Please ensure .NET 10.0 SDK is installed" -ForegroundColor Yellow
     Write-Host "Download from: https://dotnet.microsoft.com/download/dotnet/10.0" -ForegroundColor Cyan
     Write-Host ""
-    Read-Host "Press Enter to exit"
     exit 1
 }
 
@@ -99,11 +98,11 @@ Write-Host "Checking for .NET 10.0 SDK..." -ForegroundColor Yellow
 
 try {
     $sdks = & dotnet --list-sdks 2>&1
-    $net9Sdk = $sdks | Where-Object { $_ -match "9\.0\." }
+    $net10Sdk = $sdks | Where-Object { $_ -match "10\.0\." }
     
-    if ($net9Sdk) {
+    if ($net10Sdk) {
         Write-Host ".NET 10.0 SDK found:" -ForegroundColor Green
-        $net9Sdk | ForEach-Object { Write-Host "  $_" -ForegroundColor Green }
+        $net10Sdk | ForEach-Object { Write-Host "  $_" -ForegroundColor Green }
         Write-Host ""
     } else {
         Write-Host ""
@@ -114,14 +113,12 @@ try {
         Write-Host ""
         Write-Host "Please install .NET 10.0 SDK from: https://dotnet.microsoft.com/download/dotnet/10.0" -ForegroundColor Cyan
         Write-Host ""
-        Read-Host "Press Enter to exit"
         exit 1
     }
 } catch {
     Write-Host ""
     Write-Host "ERROR: Failed to check .NET SDK version: $_" -ForegroundColor Red
     Write-Host ""
-    Read-Host "Press Enter to exit"
     exit 1
 }
 
@@ -135,7 +132,6 @@ foreach ($path in @($nativeProjectPath, $facadeProjectPath)) {
     if (-not (Test-Path $path)) {
         Write-Host "ERROR: Test project not found at: $path" -ForegroundColor Red
         Write-Host ""
-        Read-Host "Press Enter to exit"
         exit 1
     }
     Write-Host "Test project found: $path" -ForegroundColor Green
@@ -158,7 +154,6 @@ foreach ($path in @($nativeProjectPath, $facadeProjectPath)) {
         if ($LASTEXITCODE -ne 0) {
             Write-Host ""
             Write-Host "*** TESTS FAILED OR SKIPPED IN $path ***" -ForegroundColor Yellow
-            Read-Host "Press Enter to exit..."
             exit 1
         }
     } catch {
@@ -166,7 +161,6 @@ foreach ($path in @($nativeProjectPath, $facadeProjectPath)) {
         Write-Host "ERROR: Failed to run unit tests in $path" -ForegroundColor Red
         Write-Host "Error: $_" -ForegroundColor Yellow
         Write-Host ""
-        Read-Host "Press Enter to exit..."
         exit 1
     }
 }
@@ -177,4 +171,3 @@ Write-Host "*** ALL TESTS COMPLETED (Native + Facade) ***" -ForegroundColor Gree
 Write-Host "============================================================================" -ForegroundColor Green
 Write-Host "Tests auto-skip when hardware/driver prerequisites are missing." -ForegroundColor Gray
 Write-Host ""
-Read-Host "Press Enter to exit..."

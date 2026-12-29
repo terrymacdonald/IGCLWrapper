@@ -21,8 +21,8 @@ items:
   - IGCLWrapper.IGCL.CTL_MAX_RESERVED_SIZE
   - IGCLWrapper.IGCL.CTL_MAX_WIREFORMAT_COLOR_MODELS_SUPPORTED
   - IGCLWrapper.IGCL.CTL_PSU_COUNT
-  - IGCLWrapper.IGCL.ctlAUXAccess(IGCLWrapper._ctl_display_output_handle_t*,IGCLWrapper.ctl_aux_access_args_t*)
   - IGCLWrapper.IGCL.ctlAllowPCIeLinkSpeedUpdate(IGCLWrapper._ctl_device_adapter_handle_t*,System.Byte)
+  - IGCLWrapper.IGCL.ctlAUXAccess(IGCLWrapper._ctl_display_output_handle_t*,IGCLWrapper.ctl_aux_access_args_t*)
   - IGCLWrapper.IGCL.ctlCheckDriverVersion(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32)
   - IGCLWrapper.IGCL.ctlClose(IGCLWrapper._ctl_api_handle_t*)
   - IGCLWrapper.IGCL.ctlDevPropGetProperties(IGCLWrapper._ctl_device_adapter_handle_t*,IGCLWrapper.ctl_dev_prop_properties_t*)
@@ -34,16 +34,16 @@ items:
   - IGCLWrapper.IGCL.ctlEngineGetActivity(IGCLWrapper._ctl_engine_handle_t*,IGCLWrapper.ctl_engine_stats_t*)
   - IGCLWrapper.IGCL.ctlEngineGetProperties(IGCLWrapper._ctl_engine_handle_t*,IGCLWrapper.ctl_engine_properties_t*)
   - IGCLWrapper.IGCL.ctlEnumEngineGroups(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_engine_handle_t**)
+  - IGCLWrapper.IGCL.ctlEnumerateDevices(IGCLWrapper._ctl_api_handle_t*,System.UInt32*,IGCLWrapper._ctl_device_adapter_handle_t**)
+  - IGCLWrapper.IGCL.ctlEnumerateDisplayOutputs(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_display_output_handle_t**)
+  - IGCLWrapper.IGCL.ctlEnumerateFirmwareComponents(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_firmware_component_handle_t**)
+  - IGCLWrapper.IGCL.ctlEnumerateI2CPinPairs(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_i2c_pin_pair_handle_t**)
   - IGCLWrapper.IGCL.ctlEnumFans(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_fan_handle_t**)
   - IGCLWrapper.IGCL.ctlEnumFrequencyDomains(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_freq_handle_t**)
   - IGCLWrapper.IGCL.ctlEnumLeds(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_led_handle_t**)
   - IGCLWrapper.IGCL.ctlEnumMemoryModules(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_mem_handle_t**)
   - IGCLWrapper.IGCL.ctlEnumPowerDomains(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_pwr_handle_t**)
   - IGCLWrapper.IGCL.ctlEnumTemperatureSensors(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_temp_handle_t**)
-  - IGCLWrapper.IGCL.ctlEnumerateDevices(IGCLWrapper._ctl_api_handle_t*,System.UInt32*,IGCLWrapper._ctl_device_adapter_handle_t**)
-  - IGCLWrapper.IGCL.ctlEnumerateDisplayOutputs(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_display_output_handle_t**)
-  - IGCLWrapper.IGCL.ctlEnumerateFirmwareComponents(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_firmware_component_handle_t**)
-  - IGCLWrapper.IGCL.ctlEnumerateI2CPinPairs(IGCLWrapper._ctl_device_adapter_handle_t*,System.UInt32*,IGCLWrapper._ctl_i2c_pin_pair_handle_t**)
   - IGCLWrapper.IGCL.ctlFanGetConfig(IGCLWrapper._ctl_fan_handle_t*,IGCLWrapper.ctl_fan_config_t*)
   - IGCLWrapper.IGCL.ctlFanGetProperties(IGCLWrapper._ctl_fan_handle_t*,IGCLWrapper.ctl_fan_properties_t*)
   - IGCLWrapper.IGCL.ctlFanGetState(IGCLWrapper._ctl_fan_handle_t*,IGCLWrapper.ctl_fan_speed_units_t,System.Int32*)
@@ -3685,10 +3685,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_IMPL_MAJOR_VERSION
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 519
+    startLine: 520
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_IMPL_MAJOR_VERSION = 1
     return:
@@ -3712,10 +3713,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_IMPL_MINOR_VERSION
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 522
+    startLine: 524
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_IMPL_MINOR_VERSION = 1
     return:
@@ -3739,10 +3741,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_IMPL_VERSION
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 525
+    startLine: 528
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_IMPL_VERSION = 65537
     return:
@@ -3766,10 +3769,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_MAX_DEVICE_NAME_LEN
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 528
+    startLine: 532
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_MAX_DEVICE_NAME_LEN = 100
     return:
@@ -3793,10 +3797,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_MAX_RESERVED_SIZE
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 531
+    startLine: 536
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_MAX_RESERVED_SIZE = 108
     return:
@@ -3820,10 +3825,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_I2C_MAX_DATA_SIZE
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 534
+    startLine: 540
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_I2C_MAX_DATA_SIZE = 128
     return:
@@ -3847,10 +3853,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_AUX_MAX_DATA_SIZE
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 537
+    startLine: 544
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_AUX_MAX_DATA_SIZE = 132
     return:
@@ -3874,10 +3881,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_MAX_NUM_SAMPLES_PER_CHANNEL_1D_LUT
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 540
+    startLine: 548
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_MAX_NUM_SAMPLES_PER_CHANNEL_1D_LUT = 8192
     return:
@@ -3901,10 +3909,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_MAX_DISPLAYS_FOR_MGPU_COLLAGE
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 543
+    startLine: 552
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_MAX_DISPLAYS_FOR_MGPU_COLLAGE = 16
     return:
@@ -3928,10 +3937,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_MAX_WIREFORMAT_COLOR_MODELS_SUPPORTED
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 546
+    startLine: 556
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_MAX_WIREFORMAT_COLOR_MODELS_SUPPORTED = 4
     return:
@@ -3955,10 +3965,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_FAN_TEMP_SPEED_PAIR_COUNT
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 549
+    startLine: 560
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_FAN_TEMP_SPEED_PAIR_COUNT = 32
     return:
@@ -3982,10 +3993,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_FIRMWARE_PROPERTY_STR_SIZE
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 552
+    startLine: 564
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_FIRMWARE_PROPERTY_STR_SIZE = 64
     return:
@@ -4009,10 +4021,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_MAX_FIRMWARE_PROPERTIES_RESERVED_SIZE
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 555
+    startLine: 568
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_MAX_FIRMWARE_PROPERTIES_RESERVED_SIZE = 16
     return:
@@ -4036,10 +4049,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_MAX_FIRMWARE_COMPONENT_PROPERTIES_RESERVED_SIZE
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 558
+    startLine: 572
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_MAX_FIRMWARE_COMPONENT_PROPERTIES_RESERVED_SIZE = 20
     return:
@@ -4063,10 +4077,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_PSU_COUNT
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 561
+    startLine: 576
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_PSU_COUNT = 5
     return:
@@ -4090,10 +4105,11 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CTL_FAN_COUNT
     path: ../IGCLWrapper/cs_generated/IGCL.cs
-    startLine: 564
+    startLine: 580
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
+  example: []
   syntax:
     content: public const int CTL_FAN_COUNT = 5
     return:
@@ -4102,7 +4118,6 @@ items:
 references:
 - uid: IGCLWrapper
   commentId: N:IGCLWrapper
-  href: IGCLWrapper.html
   name: IGCLWrapper
   nameWithType: IGCLWrapper
   fullName: IGCLWrapper

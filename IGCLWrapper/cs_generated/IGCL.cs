@@ -516,51 +516,67 @@ namespace IGCLWrapper
         [DllImport("ControlLib", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
         public static extern ctl_result_t ctlTemperatureGetState([NativeTypeName("ctl_temp_handle_t")] _ctl_temp_handle_t* hTemperature, double* pTemperature);
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_IMPL_MAJOR_VERSION"]/*' />
         [NativeTypeName("#define CTL_IMPL_MAJOR_VERSION 1")]
         public const int CTL_IMPL_MAJOR_VERSION = 1;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_IMPL_MINOR_VERSION"]/*' />
         [NativeTypeName("#define CTL_IMPL_MINOR_VERSION 1")]
         public const int CTL_IMPL_MINOR_VERSION = 1;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_IMPL_VERSION"]/*' />
         [NativeTypeName("#define CTL_IMPL_VERSION CTL_MAKE_VERSION( CTL_IMPL_MAJOR_VERSION, CTL_IMPL_MINOR_VERSION )")]
         public const int CTL_IMPL_VERSION = ((1 << 16) | (1 & 0x0000ffff));
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_MAX_DEVICE_NAME_LEN"]/*' />
         [NativeTypeName("#define CTL_MAX_DEVICE_NAME_LEN 100")]
         public const int CTL_MAX_DEVICE_NAME_LEN = 100;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_MAX_RESERVED_SIZE"]/*' />
         [NativeTypeName("#define CTL_MAX_RESERVED_SIZE 108")]
         public const int CTL_MAX_RESERVED_SIZE = 108;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_I2C_MAX_DATA_SIZE"]/*' />
         [NativeTypeName("#define CTL_I2C_MAX_DATA_SIZE 0x0080")]
         public const int CTL_I2C_MAX_DATA_SIZE = 0x0080;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_AUX_MAX_DATA_SIZE"]/*' />
         [NativeTypeName("#define CTL_AUX_MAX_DATA_SIZE 132")]
         public const int CTL_AUX_MAX_DATA_SIZE = 132;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_MAX_NUM_SAMPLES_PER_CHANNEL_1D_LUT"]/*' />
         [NativeTypeName("#define CTL_MAX_NUM_SAMPLES_PER_CHANNEL_1D_LUT 8192")]
         public const int CTL_MAX_NUM_SAMPLES_PER_CHANNEL_1D_LUT = 8192;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_MAX_DISPLAYS_FOR_MGPU_COLLAGE"]/*' />
         [NativeTypeName("#define CTL_MAX_DISPLAYS_FOR_MGPU_COLLAGE 16")]
         public const int CTL_MAX_DISPLAYS_FOR_MGPU_COLLAGE = 16;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_MAX_WIREFORMAT_COLOR_MODELS_SUPPORTED"]/*' />
         [NativeTypeName("#define CTL_MAX_WIREFORMAT_COLOR_MODELS_SUPPORTED 4")]
         public const int CTL_MAX_WIREFORMAT_COLOR_MODELS_SUPPORTED = 4;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_FAN_TEMP_SPEED_PAIR_COUNT"]/*' />
         [NativeTypeName("#define CTL_FAN_TEMP_SPEED_PAIR_COUNT 32")]
         public const int CTL_FAN_TEMP_SPEED_PAIR_COUNT = 32;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_FIRMWARE_PROPERTY_STR_SIZE"]/*' />
         [NativeTypeName("#define CTL_FIRMWARE_PROPERTY_STR_SIZE 64")]
         public const int CTL_FIRMWARE_PROPERTY_STR_SIZE = 64;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_MAX_FIRMWARE_PROPERTIES_RESERVED_SIZE"]/*' />
         [NativeTypeName("#define CTL_MAX_FIRMWARE_PROPERTIES_RESERVED_SIZE 16")]
         public const int CTL_MAX_FIRMWARE_PROPERTIES_RESERVED_SIZE = 16;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_MAX_FIRMWARE_COMPONENT_PROPERTIES_RESERVED_SIZE"]/*' />
         [NativeTypeName("#define CTL_MAX_FIRMWARE_COMPONENT_PROPERTIES_RESERVED_SIZE 20")]
         public const int CTL_MAX_FIRMWARE_COMPONENT_PROPERTIES_RESERVED_SIZE = 20;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_PSU_COUNT"]/*' />
         [NativeTypeName("#define CTL_PSU_COUNT 5")]
         public const int CTL_PSU_COUNT = 5;
 
+        /// <include file='IGCL.xml' path='doc/member[@name="IGCL.CTL_FAN_COUNT"]/*' />
         [NativeTypeName("#define CTL_FAN_COUNT 5")]
         public const int CTL_FAN_COUNT = 5;
     }
