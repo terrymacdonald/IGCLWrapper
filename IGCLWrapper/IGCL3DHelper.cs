@@ -412,6 +412,26 @@ namespace IGCLWrapper
 
         public override bool Equals(object? obj) => obj is PropertyDto other && Equals(other);
 
+        internal bool Equals(PropertyDto other, ctl_property_value_type_t type) => type switch
+        {
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_BOOL => BoolType.Equals(other.BoolType),
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_FLOAT => FloatType.Equals(other.FloatType),
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_INT32 => IntType.Equals(other.IntType),
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_UINT32 => UIntType.Equals(other.UIntType),
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_ENUM => EnumType.Equals(other.EnumType),
+            _ => Equals(other)
+        };
+
+        internal int GetHashCode(ctl_property_value_type_t type) => type switch
+        {
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_BOOL => BoolType.GetHashCode(),
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_FLOAT => FloatType.GetHashCode(),
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_INT32 => IntType.GetHashCode(),
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_UINT32 => UIntType.GetHashCode(),
+            ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_ENUM => EnumType.GetHashCode(),
+            _ => GetHashCode()
+        };
+
         public override int GetHashCode()
         {
             var hash = new HashCode();
@@ -501,9 +521,10 @@ namespace IGCLWrapper
             return FeatureType == other.FeatureType &&
                    Set == other.Set &&
                    ValueType == other.ValueType &&
-                   Value.Equals(other.Value) &&
                    string.Equals(ApplicationName, other.ApplicationName, StringComparison.Ordinal) &&
-                   AreByteListsEqual(CustomValue, other.CustomValue);
+                   (ValueType == ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_CUSTOM
+                       ? AreByteListsEqual(CustomValue, other.CustomValue)
+                       : Value.Equals(other.Value, ValueType));
         }
 
         /// <summary>
@@ -524,8 +545,9 @@ namespace IGCLWrapper
             hash.Add(ApplicationName, StringComparer.Ordinal);
             hash.Add(Set);
             hash.Add(ValueType);
-            hash.Add(Value);
-            if (CustomValue != null)
+            if (ValueType != ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_CUSTOM)
+                hash.Add(Value.GetHashCode(ValueType));
+            else if (CustomValue != null)
             {
                 hash.Add(CustomValue.Count);
                 for (var i = 0; i < CustomValue.Count; i++)

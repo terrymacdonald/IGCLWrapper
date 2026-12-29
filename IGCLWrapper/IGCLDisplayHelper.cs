@@ -6322,7 +6322,7 @@ namespace IGCLWrapper
         /// <returns>True when equal; otherwise, false.</returns>
         public bool Equals(VblankTimestampArgsDto other)
         {
-            // VblankTimestamps is intentionally excluded as i.
+            // VblankTimestamps contains changing measurement data.
             return Size == other.Size &&
                    Version == other.Version &&
                    NumOfTargets == other.NumOfTargets;
@@ -6345,7 +6345,6 @@ namespace IGCLWrapper
             hash.Add(Size);
             hash.Add(Version);
             hash.Add(NumOfTargets);
-            hash.Add(VblankTimestamps?.Count ?? 0);
             return hash.ToHashCode();
         }
     }

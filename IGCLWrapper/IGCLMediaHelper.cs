@@ -498,7 +498,7 @@ namespace IGCLWrapper
             if (ValueType == ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_CUSTOM)
                 return AreCustomValuesEqual(FeatureType, CustomValue, other.CustomValue);
 
-            return Value.Equals(other.Value) && AreByteListsEqual(CustomValue, other.CustomValue);
+            return Value.Equals(other.Value, ValueType);
         }
 
         /// <summary>
@@ -520,17 +520,8 @@ namespace IGCLWrapper
             hash.Add(Set);
             hash.Add(ValueType);
             if (ValueType != ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_CUSTOM)
-                hash.Add(Value);
+                hash.Add(Value.GetHashCode(ValueType));
             // Custom payload reserved bytes and the Value union are excluded by Equals().
-            if (CustomValue != null)
-            {
-                if (ValueType != ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_CUSTOM)
-                {
-                    hash.Add(CustomValue.Count);
-                    for (var i = 0; i < CustomValue.Count; i++)
-                        hash.Add(CustomValue[i]);
-                }
-            }
             return hash.ToHashCode();
         }
 

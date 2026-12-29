@@ -12,6 +12,15 @@ namespace IGCLWrapper.FacadeTests
     public class IGCLDisplayHelperTests
     {
         [Fact]
+        public void VblankTimestampEquality_IgnoresTimestampValuesAndCount()
+        {
+            var left = new VblankTimestampArgsDto { NumOfTargets = 1, VblankTimestamps = new System.Collections.Generic.List<ulong> { 1 } };
+            var right = new VblankTimestampArgsDto { NumOfTargets = 1, VblankTimestamps = new System.Collections.Generic.List<ulong> { 2, 3 } };
+            Assert.Equal(left, right);
+            Assert.Equal(left.GetHashCode(), right.GetHashCode());
+        }
+
+        [Fact]
         public void DisplayFeatureResetDto_ShouldExposeFeatureFlags()
         {
             var dto = new DisplayFeatureResetDto { Scaling = true, Audio = true };

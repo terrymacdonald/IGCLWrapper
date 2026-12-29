@@ -67,6 +67,23 @@ namespace IGCLWrapper.FacadeTests
         }
 
         [Fact]
+        public void VideoProcessingFeatureEquality_UsesOnlyTheActiveValue()
+        {
+            var left = new VideoProcessingFeatureGetSetDto
+            {
+                ValueType = ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_INT32,
+                Value = new PropertyDto { IntType = new PropertyIntDto { Value = 42 } }
+            };
+            var right = left;
+            right.Value.BoolType.Enable = true;
+            right.CustomValue = new System.Collections.Generic.List<byte> { 7 };
+            Assert.Equal(left, right);
+            Assert.Equal(left.GetHashCode(), right.GetHashCode());
+            right.Value.IntType.Value++;
+            Assert.NotEqual(left, right);
+        }
+
+        [Fact]
         public void CreateVideoProcessingFeatureSetRequest_ShouldInitializeUsefulDefaults()
         {
             var value = new PropertyDto

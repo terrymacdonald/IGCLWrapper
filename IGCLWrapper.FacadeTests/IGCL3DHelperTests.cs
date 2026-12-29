@@ -53,6 +53,30 @@ namespace IGCLWrapper.FacadeTests
         }
 
         [Fact]
+        public void ThreeDFeatureEquality_UsesOnlyTheActiveValue()
+        {
+            var left = new ThreeDFeatureGetSetDto
+            {
+                ValueType = ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_CUSTOM,
+                CustomValue = new System.Collections.Generic.List<byte> { 1, 2 }
+            };
+            var right = left;
+            right.Value.BoolType.Enable = true;
+            right.CustomValue = new System.Collections.Generic.List<byte> { 1, 2 };
+            Assert.Equal(left, right);
+            Assert.Equal(left.GetHashCode(), right.GetHashCode());
+            right.CustomValue[1] = 3;
+            Assert.NotEqual(left, right);
+
+            left.ValueType = right.ValueType = ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_INT32;
+            left.Value.IntType.Value = right.Value.IntType.Value = 42;
+            Assert.Equal(left, right);
+            Assert.Equal(left.GetHashCode(), right.GetHashCode());
+            right.Value.IntType.Value++;
+            Assert.NotEqual(left, right);
+        }
+
+        [Fact]
         public void Create3DFeatureSetRequest_ShouldInitializeUsefulDefaults()
         {
             var value = new PropertyDto
