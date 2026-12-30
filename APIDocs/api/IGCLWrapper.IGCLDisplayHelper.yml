@@ -77,6 +77,7 @@ items:
   - IGCLWrapper.IGCLDisplayHelper.GetLACEConfig
   - IGCLWrapper.IGCLDisplayHelper.GetPanelEdidData
   - IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationCaps
+  - IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationCaps(System.Byte)
   - IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationSetting(IGCLWrapper.PowerOptimizationSettingsDto)
   - IGCLWrapper.IGCLDisplayHelper.GetProperties
   - IGCLWrapper.IGCLDisplayHelper.GetRefreshRateHz
@@ -2413,6 +2414,47 @@ items:
       description: Power optimization capabilities DTO, or <code>null</code> if the feature is not supported on this hardware or driver.
     content.vb: Public Function GetPowerOptimizationCaps() As PowerOptimizationCapsDto?
   overload: IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationCaps*
+- uid: IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationCaps(System.Byte)
+  commentId: M:IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationCaps(System.Byte)
+  id: GetPowerOptimizationCaps(System.Byte)
+  parent: IGCLWrapper.IGCLDisplayHelper
+  langs:
+  - csharp
+  - vb
+  name: GetPowerOptimizationCaps(byte)
+  nameWithType: IGCLDisplayHelper.GetPowerOptimizationCaps(byte)
+  fullName: IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationCaps(byte)
+  type: Method
+  source:
+    remote:
+      path: IGCLWrapper/IGCLDisplayHelper.cs
+      branch: develop
+      repo: https://github.com/terrymacdonald/IGCLWrapper.git
+    id: GetPowerOptimizationCaps
+    path: ../IGCLWrapper/IGCLDisplayHelper.cs
+    startLine: 1105
+  assemblies:
+  - IGCLWrapper
+  namespace: IGCLWrapper
+  summary: >-
+    Get power optimization capabilities for the requested native structure version.
+
+    Version 1 queries the display output instead of the adapter.
+  example: []
+  syntax:
+    content: public PowerOptimizationCapsDto? GetPowerOptimizationCaps(byte version)
+    parameters:
+    - id: version
+      type: System.Byte
+      description: Native structure version.
+    return:
+      type: System.Nullable{IGCLWrapper.PowerOptimizationCapsDto}
+      description: Power optimization capabilities DTO, or <code>null</code> if unsupported.
+    content.vb: Public Function GetPowerOptimizationCaps(version As Byte) As PowerOptimizationCapsDto?
+  overload: IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationCaps*
+  nameWithType.vb: IGCLDisplayHelper.GetPowerOptimizationCaps(Byte)
+  fullName.vb: IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationCaps(Byte)
+  name.vb: GetPowerOptimizationCaps(Byte)
 - uid: IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationSetting(IGCLWrapper.PowerOptimizationSettingsDto)
   commentId: M:IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationSetting(IGCLWrapper.PowerOptimizationSettingsDto)
   id: GetPowerOptimizationSetting(IGCLWrapper.PowerOptimizationSettingsDto)
@@ -2431,7 +2473,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetPowerOptimizationSetting
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1114
+    startLine: 1123
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2466,7 +2508,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetPowerOptimizationSetting
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1135
+    startLine: 1144
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2501,7 +2543,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetBrightnessSetting
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1153
+    startLine: 1162
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2536,7 +2578,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetBrightnessSetting
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1169
+    startLine: 1178
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2567,7 +2609,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: PixelTransformationGetConfigNative
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1186
+    startLine: 1195
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2602,7 +2644,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: PixelTransformationGetConfigNative
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1230
+    startLine: 1239
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2643,7 +2685,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: PixelTransformationGetConfig
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1260
+    startLine: 1269
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2678,7 +2720,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: PixelTransformationSetConfig
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1389
+    startLine: 1398
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2713,7 +2755,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: PixelTransformationSetConfigNative
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1528
+    startLine: 1537
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2748,7 +2790,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: PanelDescriptorAccess
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1560
+    startLine: 1569
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2783,7 +2825,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetPanelEdidData
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1613
+    startLine: 1622
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2814,7 +2856,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetSupportedRetroScalingCapability
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1694
+    startLine: 1703
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2845,7 +2887,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetRetroScalingSettings
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1729
+    startLine: 1738
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2876,7 +2918,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetRetroScalingSettings
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1755
+    startLine: 1764
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2911,7 +2953,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetSupportedScalingCapability
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1774
+    startLine: 1783
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2942,7 +2984,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetCurrentScaling
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1790
+    startLine: 1799
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -2973,7 +3015,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetCurrentScaling
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1807
+    startLine: 1816
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3008,7 +3050,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetLACEConfig
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1823
+    startLine: 1832
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3039,7 +3081,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetLACEConfig
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1841
+    startLine: 1850
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3074,7 +3116,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SoftwarePSR
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1858
+    startLine: 1867
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3109,7 +3151,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetIntelArcSyncInfoForMonitor
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1874
+    startLine: 1883
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3140,7 +3182,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: ResetFeatures
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1889
+    startLine: 1898
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3175,7 +3217,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetIntelArcSyncProfile
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1908
+    startLine: 1917
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3206,7 +3248,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetIntelArcSyncProfile
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1925
+    startLine: 1934
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3241,7 +3283,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: EdidManagement
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 1957
+    startLine: 1966
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3276,7 +3318,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetEdidManagement
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2011
+    startLine: 2020
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3311,7 +3353,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetEdidManagementWithFlags
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2022
+    startLine: 2031
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3346,7 +3388,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetCustomModes
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2107
+    startLine: 2116
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3377,7 +3419,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetCustomModes
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2128
+    startLine: 2137
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3418,7 +3460,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetCustomModes
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2160
+    startLine: 2169
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3459,7 +3501,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetVblankTimestamp
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2176
+    startLine: 2185
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3490,7 +3532,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetDynamicContrastEnhancement
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2251
+    startLine: 2260
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3521,7 +3563,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetDynamicContrastEnhancement
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2271
+    startLine: 2280
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3562,7 +3604,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetWireFormat
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2290
+    startLine: 2299
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3593,7 +3635,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetWireFormat
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2313
+    startLine: 2322
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3628,7 +3670,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: GetDisplaySettings
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2350
+    startLine: 2359
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3659,7 +3701,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: SetDisplaySettings
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2369
+    startLine: 2378
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3694,7 +3736,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CreateDisplaySettingsGetRequest
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2389
+    startLine: 2398
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3725,7 +3767,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CreateDisplaySettingsSetRequest
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2399
+    startLine: 2408
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3763,7 +3805,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CreatePowerOptimizationSettingsGetRequest
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2413
+    startLine: 2422
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3801,7 +3843,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: CreatePowerOptimizationSettingsSetRequest
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2426
+    startLine: 2435
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3839,7 +3881,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: ValidateSetDisplaySettingsRequest
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2440
+    startLine: 2449
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3875,7 +3917,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: ValidateSetPowerOptimizationSettingsRequest
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2455
+    startLine: 2464
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -3911,7 +3953,7 @@ items:
       repo: https://github.com/terrymacdonald/IGCLWrapper.git
     id: Dispose
     path: ../IGCLWrapper/IGCLDisplayHelper.cs
-    startLine: 2487
+    startLine: 2496
   assemblies:
   - IGCLWrapper
   namespace: IGCLWrapper
@@ -5105,6 +5147,17 @@ references:
     name: PowerOptimizationCapsDto
     href: IGCLWrapper.PowerOptimizationCapsDto.html
   - name: '?'
+- uid: System.Byte
+  commentId: T:System.Byte
+  parent: System
+  isExternal: true
+  href: https://learn.microsoft.com/dotnet/api/system.byte
+  name: byte
+  nameWithType: byte
+  fullName: byte
+  nameWithType.vb: Byte
+  fullName.vb: Byte
+  name.vb: Byte
 - uid: IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationSetting*
   commentId: Overload:IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationSetting
   href: IGCLWrapper.IGCLDisplayHelper.html#IGCLWrapper_IGCLDisplayHelper_GetPowerOptimizationSetting_IGCLWrapper_PowerOptimizationSettingsDto_

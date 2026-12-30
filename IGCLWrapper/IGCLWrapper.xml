@@ -1870,6 +1870,14 @@
             </summary>
             <returns>Power optimization capabilities DTO, or <c>null</c> if the feature is not supported on this hardware or driver.</returns>
         </member>
+        <member name="M:IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationCaps(System.Byte)">
+            <summary>
+            Get power optimization capabilities for the requested native structure version.
+            Version 1 queries the display output instead of the adapter.
+            </summary>
+            <param name="version">Native structure version.</param>
+            <returns>Power optimization capabilities DTO, or <c>null</c> if unsupported.</returns>
+        </member>
         <member name="M:IGCLWrapper.IGCLDisplayHelper.GetPowerOptimizationSetting(IGCLWrapper.PowerOptimizationSettingsDto)">
             <summary>
             Get power optimization settings using a DTO.

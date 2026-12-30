@@ -1095,10 +1095,19 @@ namespace IGCLWrapper
         /// Get power optimization capabilities as a DTO.
         /// </summary>
         /// <returns>Power optimization capabilities DTO, or <c>null</c> if the feature is not supported on this hardware or driver.</returns>
-        public unsafe PowerOptimizationCapsDto? GetPowerOptimizationCaps()
+        public PowerOptimizationCapsDto? GetPowerOptimizationCaps() => GetPowerOptimizationCaps(0);
+
+        /// <summary>
+        /// Get power optimization capabilities for the requested native structure version.
+        /// Version 1 queries the display output instead of the adapter.
+        /// </summary>
+        /// <param name="version">Native structure version.</param>
+        /// <returns>Power optimization capabilities DTO, or <c>null</c> if unsupported.</returns>
+        public unsafe PowerOptimizationCapsDto? GetPowerOptimizationCaps(byte version)
         {
             ThrowIfDisposed();
             var caps = CreatePowerOptimizationCaps();
+            caps.Version = version;
             var result = IGCL.ctlGetPowerOptimizationCaps((_ctl_display_output_handle_t*)DisplayHandle, &caps);
             if (result == ctl_result_t.CTL_RESULT_SUCCESS)
                 return PowerOptimizationCapsDto.FromNative(caps);
