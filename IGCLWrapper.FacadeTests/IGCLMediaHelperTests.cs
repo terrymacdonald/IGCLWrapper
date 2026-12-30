@@ -84,6 +84,21 @@ namespace IGCLWrapper.FacadeTests
         }
 
         [Fact]
+        public void VideoProcessingFeatureToNative_PreservesDisabledUnsignedValue()
+        {
+            var dto = new VideoProcessingFeatureGetSetDto
+            {
+                ValueType = ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_UINT32,
+                Value = new PropertyDto
+                {
+                    UIntType = new PropertyUIntDto { Enable = false, Value = 37 },
+                    IntType = new PropertyIntDto { Enable = true, Value = 99 }
+                }
+            };
+            Assert.Equal((uint)37, dto.ToNative().Value.UIntType.Value);
+        }
+
+        [Fact]
         public void CreateVideoProcessingFeatureSetRequest_ShouldInitializeUsefulDefaults()
         {
             var value = new PropertyDto

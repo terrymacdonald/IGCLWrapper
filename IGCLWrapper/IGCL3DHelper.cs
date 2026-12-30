@@ -36,6 +36,46 @@ namespace IGCLWrapper
         }
 
         /// <summary>
+        /// Get the feature identifiers and value types reported by the driver.
+        /// </summary>
+        /// <returns>Supported feature descriptors, or <c>null</c> if unsupported.</returns>
+        public unsafe List<ThreeDFeatureDescriptorDto>? GetSupported3DFeatureDetails()
+        {
+            ThrowIfDisposed();
+            var caps = Create3DFeatureCaps();
+            var result = IGCL.ctlGetSupported3DCapabilities((_ctl_device_adapter_handle_t*)_adapter, &caps);
+            if (IsUnsupportedResult(result))
+                return null;
+            if (result != ctl_result_t.CTL_RESULT_SUCCESS)
+                throw new IGCLException(result, "Failed to get 3D feature count");
+
+            var descriptors = new List<ThreeDFeatureDescriptorDto>();
+            if (caps.NumSupportedFeatures == 0)
+                return descriptors;
+
+            var details = new ctl_3d_feature_details_t[checked((int)caps.NumSupportedFeatures)];
+            fixed (ctl_3d_feature_details_t* pDetails = details)
+            {
+                caps.pFeatureDetails = pDetails;
+                result = IGCL.ctlGetSupported3DCapabilities((_ctl_device_adapter_handle_t*)_adapter, &caps);
+                if (IsUnsupportedResult(result))
+                    return null;
+                if (result != ctl_result_t.CTL_RESULT_SUCCESS)
+                    throw new IGCLException(result, "Failed to get 3D feature details");
+                if (caps.NumSupportedFeatures > details.Length)
+                    throw new InvalidOperationException("The number of supported 3D features changed during the query.");
+
+                for (var i = 0; i < caps.NumSupportedFeatures; i++)
+                    descriptors.Add(new ThreeDFeatureDescriptorDto
+                    {
+                        FeatureType = details[i].FeatureType,
+                        ValueType = details[i].ValueType
+                    });
+            }
+            return descriptors;
+        }
+
+        /// <summary>
         /// Get a 3D feature using a DTO request.
         /// </summary>
         /// <param name="feature">3D feature DTO.</param>
@@ -470,6 +510,34 @@ namespace IGCLWrapper
                 native.EnumType = EnumType.ToNative();
             return native;
         }
+
+        internal ctl_property_t ToNative(ctl_property_value_type_t type)
+        {
+            var native = new ctl_property_t();
+            switch (type)
+            {
+                case ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_BOOL:
+                    native.BoolType = BoolType.ToNative();
+                    break;
+                case ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_FLOAT:
+                    native.FloatType = FloatType.ToNative();
+                    break;
+                case ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_INT32:
+                    native.IntType = IntType.ToNative();
+                    break;
+                case ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_UINT32:
+                    native.UIntType = UIntType.ToNative();
+                    break;
+                case ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_ENUM:
+                    native.EnumType = EnumType.ToNative();
+                    break;
+                case ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_CUSTOM:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(type), type, "Unsupported property value type.");
+            }
+            return native;
+        }
     }
 
     /// <summary>
@@ -595,7 +663,7 @@ namespace IGCLWrapper
                 ApplicationNameLength = string.IsNullOrEmpty(ApplicationName) ? (sbyte)0 : (sbyte)Math.Min(ApplicationName.Length, sbyte.MaxValue),
                 bSet = IGCL3DDtoBool.ToByte(Set),
                 ValueType = ValueType,
-                Value = Value.ToNative(),
+                Value = Value.ToNative(ValueType),
                 CustomValueSize = CustomValue == null ? 0 : CustomValue.Count,
                 pCustomValue = null
             };
@@ -637,6 +705,15 @@ namespace IGCLWrapper
             }
             return true;
         }
+    }
+
+    /// <summary>
+    /// Driver-reported identifier and value type for a supported 3D feature.
+    /// </summary>
+    public struct ThreeDFeatureDescriptorDto
+    {
+        public ctl_3d_feature_t FeatureType;
+        public ctl_property_value_type_t ValueType;
     }
 
     /// <summary>

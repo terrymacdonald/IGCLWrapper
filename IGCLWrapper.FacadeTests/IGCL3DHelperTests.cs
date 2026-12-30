@@ -77,6 +77,25 @@ namespace IGCLWrapper.FacadeTests
         }
 
         [Fact]
+        public void ThreeDFeatureToNative_UsesValueTypeEvenWhenDisabled()
+        {
+            var dto = new ThreeDFeatureGetSetDto
+            {
+                ValueType = ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_ENUM,
+                Value = new PropertyDto
+                {
+                    EnumType = new PropertyEnumDto { EnableType = 2 },
+                    FloatType = new PropertyFloatDto { Enable = true, Value = 9 }
+                }
+            };
+            Assert.Equal(2, (int)dto.ToNative().Value.EnumType.EnableType);
+
+            dto.ValueType = ctl_property_value_type_t.CTL_PROPERTY_VALUE_TYPE_UINT32;
+            dto.Value.UIntType = new PropertyUIntDto { Enable = false, Value = 37 };
+            Assert.Equal((uint)37, dto.ToNative().Value.UIntType.Value);
+        }
+
+        [Fact]
         public void Create3DFeatureSetRequest_ShouldInitializeUsefulDefaults()
         {
             var value = new PropertyDto

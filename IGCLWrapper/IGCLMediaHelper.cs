@@ -565,7 +565,7 @@ namespace IGCLWrapper
                 ApplicationNameLength = string.IsNullOrEmpty(ApplicationName) ? (sbyte)0 : (sbyte)Math.Min(ApplicationName.Length, sbyte.MaxValue),
                 bSet = IGCLMediaDtoBool.ToByte(Set),
                 ValueType = ValueType,
-                Value = Value.ToNative(),
+                Value = Value.ToNative(ValueType),
                 CustomValueSize = CustomValue == null ? 0 : CustomValue.Count,
                 pCustomValue = null
             };

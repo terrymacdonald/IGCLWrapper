@@ -5448,6 +5448,44 @@ namespace IGCLWrapper
 
         public override bool Equals(object? obj) => obj is PowerOptimizationFeatureSpecificInfoDto other && Equals(other);
 
+        internal bool Equals(PowerOptimizationFeatureSpecificInfoDto other, uint feature)
+        {
+            switch ((ctl_power_optimization_flag_t)feature)
+            {
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_LRR:
+                    return LrrInfo.Equals(other.LrrInfo);
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_PSR:
+                    return PsrInfo.Equals(other.PsrInfo);
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_DPST:
+                    return DpstInfo.Equals(other.DpstInfo);
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_FBC:
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_LACE:
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_SPH:
+                    return true;
+                default:
+                    return Equals(other);
+            }
+        }
+
+        internal int GetHashCode(uint feature)
+        {
+            switch ((ctl_power_optimization_flag_t)feature)
+            {
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_LRR:
+                    return LrrInfo.GetHashCode();
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_PSR:
+                    return PsrInfo.GetHashCode();
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_DPST:
+                    return DpstInfo.GetHashCode();
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_FBC:
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_LACE:
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_SPH:
+                    return 0;
+                default:
+                    return GetHashCode();
+            }
+        }
+
         public override int GetHashCode()
         {
             var hash = new HashCode();
@@ -5479,6 +5517,30 @@ namespace IGCLWrapper
             else
                 native.LRRInfo = LrrInfo.ToNative();
 
+            return native;
+        }
+
+        internal ctl_power_optimization_feature_specific_info_t ToNative(uint feature)
+        {
+            var native = new ctl_power_optimization_feature_specific_info_t();
+            switch ((ctl_power_optimization_flag_t)feature)
+            {
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_LRR:
+                    native.LRRInfo = LrrInfo.ToNative();
+                    break;
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_PSR:
+                    native.PSRInfo = PsrInfo.ToNative();
+                    break;
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_DPST:
+                    native.DPSTInfo = DpstInfo.ToNative();
+                    break;
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_FBC:
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_LACE:
+                case ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_SPH:
+                    break;
+                default:
+                    return ToNative();
+            }
             return native;
         }
     }
@@ -5552,7 +5614,7 @@ namespace IGCLWrapper
             return PowerOptimizationPlan == other.PowerOptimizationPlan &&
                    PowerOptimizationFeature == other.PowerOptimizationFeature &&
                    Enable == other.Enable &&
-                   FeatureSpecificData.Equals(other.FeatureSpecificData) &&
+                   FeatureSpecificData.Equals(other.FeatureSpecificData, PowerOptimizationFeature) &&
                    PowerSource == other.PowerSource;
         }
 
@@ -5573,7 +5635,7 @@ namespace IGCLWrapper
             hash.Add(PowerOptimizationPlan);
             hash.Add(PowerOptimizationFeature);
             hash.Add(Enable);
-            hash.Add(FeatureSpecificData);
+            hash.Add(FeatureSpecificData.GetHashCode(PowerOptimizationFeature));
             hash.Add(PowerSource);
             return hash.ToHashCode();
         }
@@ -5614,7 +5676,7 @@ namespace IGCLWrapper
                 PowerOptimizationPlan = PowerOptimizationPlan,
                 PowerOptimizationFeature = PowerOptimizationFeature,
                 Enable = IGCLDisplayDtoBool.ToByte(Enable),
-                FeatureSpecificData = FeatureSpecificData.ToNative(),
+                FeatureSpecificData = FeatureSpecificData.ToNative(PowerOptimizationFeature),
                 PowerSource = PowerSource
             };
         }

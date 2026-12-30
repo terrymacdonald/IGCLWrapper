@@ -539,6 +539,27 @@ namespace IGCLWrapper.FacadeTests
         }
 
         [Fact]
+        public void PowerOptimizationSettings_UsesSelectedUnionMember()
+        {
+            var left = new PowerOptimizationSettingsDto
+            {
+                PowerOptimizationFeature = (uint)ctl_power_optimization_flag_t.CTL_POWER_OPTIMIZATION_FLAG_PSR,
+                FeatureSpecificData = new PowerOptimizationFeatureSpecificInfoDto
+                {
+                    PsrInfo = new PowerOptimizationPsrDto { PSRVersion = 2 },
+                    DpstInfo = new PowerOptimizationDpstDto { Level = 3 }
+                }
+            };
+            var right = left;
+            right.FeatureSpecificData.DpstInfo.Level = 8;
+            Assert.Equal(left, right);
+            Assert.Equal(left.GetHashCode(), right.GetHashCode());
+            Assert.Equal((byte)2, left.ToNative().FeatureSpecificData.PSRInfo.PSRVersion);
+            right.FeatureSpecificData.PsrInfo.PSRVersion = 1;
+            Assert.NotEqual(left, right);
+        }
+
+        [Fact]
         public void PowerOptimizationDto_FlagBooleans_ShouldTrackRawMasks()
         {
             var dpst = new PowerOptimizationDpstDto
