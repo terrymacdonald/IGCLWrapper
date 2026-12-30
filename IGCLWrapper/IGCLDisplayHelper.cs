@@ -1837,7 +1837,28 @@ namespace IGCLWrapper
             config.OpTypeGet = (uint)ctl_get_operation_flag_t.CTL_GET_OPERATION_FLAG_CURRENT;
             var result = IGCL.ctlGetLACEConfig((_ctl_display_output_handle_t*)DisplayHandle, &config);
             if (result == ctl_result_t.CTL_RESULT_SUCCESS)
-                return LaceConfigDto.FromNative(config);
+            {
+                var ambient = (config.Trigger & (uint)ctl_lace_trigger_flag_t.CTL_LACE_TRIGGER_FLAG_AMBIENT_LIGHT) != 0;
+                var capacity = ambient ? config.LaceConfig.AggrLevelMap.MaxNumEntries : 0;
+                if (capacity == 0 || capacity > 4096)
+                    return LaceConfigDto.FromNative(config);
+
+                // The driver only returns the lux table into a caller-supplied buffer, so read again with one.
+                var entries = new ctl_lace_lux_aggr_map_entry_t[capacity];
+                fixed (ctl_lace_lux_aggr_map_entry_t* entriesPtr = entries)
+                {
+                    var tableConfig = config;
+                    tableConfig.LaceConfig.AggrLevelMap.NumEntries = capacity;
+                    tableConfig.LaceConfig.AggrLevelMap.pLuxToAggrMappingTable = entriesPtr;
+                    result = IGCL.ctlGetLACEConfig((_ctl_display_output_handle_t*)DisplayHandle, &tableConfig);
+                    if (result == ctl_result_t.CTL_RESULT_SUCCESS)
+                    {
+                        tableConfig.LaceConfig.AggrLevelMap.NumEntries = Math.Min(tableConfig.LaceConfig.AggrLevelMap.NumEntries, capacity);
+                        tableConfig.LaceConfig.AggrLevelMap.pLuxToAggrMappingTable = entriesPtr;
+                        return LaceConfigDto.FromNative(tableConfig);
+                    }
+                }
+            }
             if (IsUnsupportedResult(result))
                 return null;
             throw new IGCLException(result, "Failed to get LACE config");
@@ -1852,7 +1873,16 @@ namespace IGCLWrapper
         {
             ThrowIfDisposed();
             var copy = config.ToNative();
-            var result = IGCL.ctlSetLACEConfig((_ctl_display_output_handle_t*)DisplayHandle, &copy);
+            var table = config.LaceConfig.AggrLevelMap.LuxToAggrMappingTable;
+            var entries = table?.Select(entry => entry.ToNative()).ToArray() ?? Array.Empty<ctl_lace_lux_aggr_map_entry_t>();
+            ctl_result_t result;
+            // An empty array pins as null, which leaves the fixed aggressiveness value in the union untouched.
+            fixed (ctl_lace_lux_aggr_map_entry_t* entriesPtr = entries)
+            {
+                if (entriesPtr != null)
+                    copy.LaceConfig.AggrLevelMap.pLuxToAggrMappingTable = entriesPtr;
+                result = IGCL.ctlSetLACEConfig((_ctl_display_output_handle_t*)DisplayHandle, &copy);
+            }
             if (result == ctl_result_t.CTL_RESULT_SUCCESS)
                 return true;
             if (IsUnsupportedResult(result))
@@ -4592,6 +4622,16 @@ namespace IGCLWrapper
         /// <returns>LACE config DTO.</returns>
         public static LaceConfigDto FromNative(ctl_lace_config_t native)
         {
+            // LaceConfig is a native union, so only read the member that matches the trigger mode.
+            var ambient = (native.Trigger & (uint)ctl_lace_trigger_flag_t.CTL_LACE_TRIGGER_FLAG_AMBIENT_LIGHT) != 0;
+            var aggrConfig = ambient
+                ? new LaceAggrConfigDto { AggrLevelMap = LaceLuxAggrMapDto.FromNative(native.LaceConfig.AggrLevelMap) }
+                : new LaceAggrConfigDto
+                {
+                    FixedAggressivenessLevelPercent = native.LaceConfig.FixedAggressivenessLevelPercent,
+                    AggrLevelMap = new LaceLuxAggrMapDto()
+                };
+
             return new LaceConfigDto
             {
                 Size = native.Size,
@@ -4600,7 +4640,7 @@ namespace IGCLWrapper
                 OpTypeGet = native.OpTypeGet,
                 OpTypeSet = native.OpTypeSet,
                 Trigger = native.Trigger,
-                LaceConfig = LaceAggrConfigDto.FromNative(native.LaceConfig)
+                LaceConfig = aggrConfig
             };
         }
 
